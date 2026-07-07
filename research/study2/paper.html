@@ -12,18 +12,82 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
 
-    <title>Now We’re Getting Somewhere – A First Prototype for a Co-Designed, Blind-accessible Auditory Navigation Toolkit for 3D Open-World Video Game Environments</title>
+    <title>Now We're Getting Somewhere - A First Prototype for a Co-Designed, Blind-accessible Auditory Navigation Toolkit for 3D Open-World Video Game Environments</title>
 
   </head>
 
   <body>
     <div id="mainContainer">
       <header>
-        <h1>Now We’re Getting Somewhere – A First Prototype for a
+        <h1>Now We're Getting Somewhere - A First Prototype for a
           Co-Designed, Blind-accessible Auditory Navigation Toolkit for 3D
           Open-World Video Game Environments</h1>
-        <p>Luke Child and Dr Natanya Ford</p>
+        <p>By <a href="https://people.uwe.ac.uk/person/lukechild">Luke Child</a> and <a href="https://people.uwe.ac.uk/person/natanyaford">Dr Natanya Ford</a> from the <a href="https://www.uwe.ac.uk/">University of the West of England</a></p>
       </header>
+
+  <div id="tableOfContents" width="100%"              >
+    <div id="TOC" >
+      <ol>
+      <li><a href="#introduction">Introduction</a></li>
+
+      <li>
+        <a href="#initial-prototype-design">Initial Prototype Design</a>
+        <ol>
+          <li><a href="#dialogic-discussions-with-disabled-gamers">Dialogic Discussions with Disabled Gamers</a></li>
+          <li><a href="#environment-design">Environment Design</a></li>
+          <li><a href="#tool-1-distance-based-object-scanning-and-targeting">Tool 1 - Distance-based Object Scanning and Targeting</a></li>
+          <li>
+            <a href="#tool-2-sonifying-directionality-based-on-the-players-camera-perspective">Tool 2 - Sonifying Directionality Based on the Player's Camera Perspective</a>
+            <ol>
+              <li><a href="#pitch-distribution-discrete-continuous-or-intermittent">Pitch Distribution: Discrete, Continuous or Intermittent</a></li>
+              <li><a href="#pitch-salience-pitched-or-percussive">Pitch Salience: Pitched or Percussive</a></li>
+            </ol>
+          </li>
+          <li><a href="#active-axis-left-right-up-down-or-both">Active Axis: Left-Right, Up-Down, or Both</a></li>
+          <li><a href="#tool-3-buffered-pathing">Tool 3 - Buffered Pathing</a></li>
+        </ol>
+      </li>
+
+      <li>
+        <a href="#co-design-methodology">Co-Design Methodology</a>
+        <ol>
+          <li><a href="#participants">Participants</a></li>
+        </ol>
+      </li>
+
+      <li>
+        <a href="#generated-themes">Generated Themes</a>
+        <ol>
+          <li><a href="#player-agency">Theme 1 - Player Agency</a></li>
+          <li><a href="#action-precision">Theme 2 - Action Precision</a></li>
+          <li><a href="#gameplay-fluidity-and-cognitive-load">Theme 3 - Gameplay Fluidity and Cognitive Load</a></li>
+          <li><a href="#categorisation-and-identification-of-sound-sources">Theme 4 - Categorisation and Identification of Sound Sources</a></li>
+          <li><a href="#player-sound-preferences">Theme 5 - Player Sound Preferences</a></li>
+          <li><a href="#tutorialisation-and-learnability">Theme 6 - Tutorialisation and Learnability</a></li>
+        </ol>
+      </li>
+
+      <li>
+        <a href="#summary">Summary</a>
+        <ol>
+          <li><a href="#limitations">Limitations</a></li>
+        </ol>
+      </li>
+
+      <li><a href="#acknowledgements">Acknowledgements</a></li>
+      <li><a href="#references">References</a></li>
+    </ol>
+    </div>
+
+    
+      <img src="/research/study2/figures/gameplay.png" width="40%" alt="A game screenshot of a player in a test environment standing near a potion and a large cube. Lines come out from the player representing camera look directions. ">
+ 
+
+  </div>
+
+
+
+
       <h1 id="introduction">Introduction</h1>
       <p>Navigation is a common feature in 3D open-world games due to the
         spatial affordances of video game environments. Navigation tasks in
@@ -132,12 +196,12 @@
         (TTS) for <em>Unity</em> was used to provide manual narration for
         in-game events and menus. The game system uses a gamepad for input.</p>
       <figure>
-          <img src="/research/study2/figures/EnvironmentMapAerial.png" width="75%" />
-        <figcaption>An aerial perspective of the test environment. Players are
+          <img src="/research/study2/figures/EnvironmentMapAerial.png" width="75%" alt="An aerial perspective of the test environment. A path winds through a large open space thaat is populated with various landmarks and points of interest. " />
+        <figcaption>Figure 1 - An aerial perspective of the test environment. Players are
           tasked to use the toolkit to identify and navigate to landmarks and
           points of interest within the environment.</figcaption>
       </figure>
-      <h2 id="tool-1---distance-based-object-scanning-and-targeting">Tool 1 -
+      <h2 id="tool-1-distance-based-object-scanning-and-targeting">Tool 1 -
         Distance-based Object Scanning and Targeting </h2>
       <p>The first tool provides the player with 2 environment scanners. These
         scanners allow the player to scan for distant landmarks or close points
@@ -166,7 +230,7 @@
         target to focus on using the left and right d-pad buttons. They can
         toggle between landmarks and POIs using the up d-pad button. When doing
         this, the object’s name and distance are relayed to the player.</p>
-      <h2 id="tool-2---sonifying-directionality-based-on-the-players-camera-perspective">Tool
+      <h2 id="tool-2-sonifying-directionality-based-on-the-players-camera-perspective">Tool
         2 - Sonifying directionality based on the player’s camera
         perspective</h2>
       <p>When a player has selected a target to focus on, they can activate a
@@ -183,6 +247,9 @@
         Intermittent sound that plays based on the player’s camera rotation
         towards a target. Each version relies on a different musical quality to
         discern rotation:</p>
+
+
+
       <table class="participant-table">
         <thead>
           <tr>
@@ -204,30 +271,35 @@
             <td>Tempo</td>
           </tr>
         </tbody>
-          <caption>Pitch and perception types</caption>
+          <caption> Table 1 - Pitch and Perception Types</caption>
 
       </table>
+
+      <div id="graphics1">
       <figure id="fig:DirectionDiscr">
-        <img src="/research/study2/figures/DirectionalityToolDiscrete.png"  />
-        <figcaption>As the player rotates their camera around a particular axis,
+        <img src="/research/study2/figures/DirectionalityToolDiscrete.png" alt="A circle divided into 14 equal sections with a player icon in the middle. Each segment represents a note from the D major scale. The segment behind the player is the root note D, and the segement in front is D up 1 octave. As the player rotates and changes their look direction towards a target directly in front of them, a new segment can be triggered, playing its corresponding note. "  />
+        <figcaption>Figure 2 - As the player rotates their camera around a particular axis,
           sounds play when the camera perspective enters a new segment. This
           ranges from a higher octave sound (facing towards) to the same pitch an
           octave lower (facing away)</figcaption>
       </figure>
       <figure id="fig:DirectionCont">
-        <img src="/research/study2/figures/DirectionalityToolContinuous.png"  />
-        <figcaption>As the player rotates their camera around a given axis, a
+        <img src="/research/study2/figures/DirectionalityToolContinuous.png" alt="A hollow circle with an edge that follows a colour gradient. A player icon is in the middle. Directly behind the player, the line is lighter in colour and is shown to play the musical note D. As the player rotates their looking direction towards a target directly in front of them, the line darkens in colour and shows that the note playing smoothly moves upwards to D an octave higher. "  />
+        <figcaption>Figure 3 - As the player rotates their camera around a given axis, a
           continuous sound varies in pitch based on the player’s rotation to the
           object. This varies from higher pitch (facing towards) and an octave
           lower (facing away)</figcaption>
       </figure>
       <figure id="fig:DirectionTempo">
-        <img src="/research/study2/figures/DirectionalityToolTempo.png"  />
-        <figcaption>As the player rotates their camera around a given axis, a
+        <img src="/research/study2/figures/DirectionalityToolTempo.png" alt="A hollow circle with an edge that follows a colour gradient. A player icon is in the middle. Directly behind the player, the line is lighter in colour and is shown to play a repeating sound at a slow tempo. As the player rotates their looking direction towards a target directly in front of them, the line darkens in colour and shows that the tempo of the note gets faster. "  />
+        <figcaption>Figure 4 - As the player rotates their camera around a given axis, a
           discrete sound varies in tempo based on the player’s rotation to the
           object. This ranges from faster (facing towards) and slower (facing
           away)</figcaption>
       </figure>
+      </div>
+
+
       <h3 id="pitch-salience-pitched-or-percussive">Pitch Salience: Pitched or
         Percussive</h3>
       <p>Players can choose between using sounds with discernable pitch
@@ -268,7 +340,7 @@
             <td>Ticking</td>
           </tr>
         </tbody>
-                <caption>Table of distribution/salience combinations and their
+                <caption>Table 2 - distribution/salience combinations and their
           corresponding sounds</caption>
 
       </table>
@@ -280,10 +352,10 @@
         up and down) and meant players could use either, both or neither at any
         time. The customisation also allows for different combinations, such as
         intermittent pitched or intermittent percussive.</p>
-      <h2 id="tool-3---buffered-pathing">Tool 3 - Buffered Pathing</h2>
+      <h2 id="tool-3-buffered-pathing">Tool 3 - Buffered Pathing</h2>
       <figure>
-          <img src="/research/study2/figures/PathingTool.png" width="75%" />
-        <figcaption>This tool calculates the edge nearest to the player and
+          <img src="/research/study2/figures/PathingTool.png" width="25%" alt="A player icon is postioned between 2 parallel lines. Two buffers are at the side of the player, one on the left, and one on the right. As the player moves closer to a buffer, a spatialsed sound for the corresponding sound plays faster if they are closer, or slower as they move away" />
+        <figcaption>Figure 5 - This tool calculates the edge nearest to the player and
           plays a tempo-based spatialised tone based on the player’s proximity to
           the edge).</figcaption>
       </figure>
@@ -308,17 +380,17 @@
             <col />
           </colgroup>
           <thead>
-            <tr>
+            <tr style="background-color: #ffbebe;">
               <th></th>
-              <th><strong>Phase 1</strong></th>
+              <th ><strong>Phase 1</strong></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>P</td>
-              <td>Experience</td>
-              <td>Vision</td>
+            <tr style="background-color: #ffdbdb;">
+              <td><strong>P</strong></td>
+              <td><strong>Experience</strong></td>
+              <td><strong>Vision</strong></td>
             </tr>
             <tr>
               <td>1</td>
@@ -336,15 +408,15 @@
               <td>UX Designer; Game Developer</td>
               <td>Sighted</td>
             </tr>
-            <tr>
+            <tr style="background-color: #c0beff;">
               <td></td>
-              <td><strong>Phase 2</strong></td>
+              <td style="text-align: center;"><strong>Phase 2</strong></td>
               <td></td>
             </tr>
-            <tr>
-              <td>P</td>
-              <td>Experience</td>
-              <td>Vision</td>
+            <tr style="background-color: #e7e6ff;">
+              <td><strong>P</strong></td>
+              <td><strong>Experience</strong></td>
+              <td><strong>Vision</strong></td>
             </tr>
             <tr>
               <td>4</td>
@@ -364,8 +436,8 @@
         </table>
       </div>
       <figure id="fig:flow">
-        <img src="/research/study2/figures/4Stages.png"  />
-        <figcaption>The tool interaction flow of: scan an area, align the
+        <img src="/research/study2/figures/4Stages.png" width="25%" alt="a 4 panel graphic showing the task flow of the study. 1) scan an area 1) align the player 3) follow a path 4) successfully find the destination" />
+        <figcaption> Figure 6 - The tool interaction flow of: scan an area, align the
           player, follow a path, successfully find the destination</figcaption>
       </figure>
       <p>Participants were sent a build of the toolkit project and invited to
@@ -384,7 +456,7 @@
         researcher before organisation into the overarching themes presented for
         discussion here.</p>
       <h1 id="generated-themes">Generated Themes</h1>
-      <h2 id="player-agency">Player Agency</h2>
+      <h2 id="player-agency">Theme 1 - Player Agency</h2>
       <p>P1 noted that "[where] navigational assistance still struggles [is]
         very heavily tied to the pathfinder... when it comes to <em>totally</em>
         Blind accessibility is we’re very good at getting you to the next
@@ -437,7 +509,7 @@
         freedom, however not strict pathing or open-ended exploration, but
         instead the ability to select, leave and return to a point in the
         environment.</p>
-      <h2 id="action-precision">Action Precision</h2>
+      <h2 id="action-precision">Theme 2 - Action Precision</h2>
       <p>P2 successfully used the directionality tool to locate a target of
         their choice, however the high precision needed to directly look at a
         point of interest was a barrier. When using the continuous pitched
@@ -467,7 +539,7 @@
         action has been completed successfully or unsuccessfully should be a
         priority so that players are not confused if their understanding of the
         state of an action is misaligned with the reality of their inputs.</p>
-      <h2 id="gameplay-fluidity-and-cognitive-load">Gameplay Fluidity and
+      <h2 id="gameplay-fluidity-and-cognitive-load"> Theme 3 - Gameplay Fluidity and
         Cognitive Load</h2>
       <p>While using the scanner functions, P4 noted that "scanners always
         break flow of play... in terms of fluidity, a sighted player can just
@@ -495,7 +567,7 @@
         designers should carefully manage both the timing and information
         density provided to the player and additionally consider context-aware,
         dynamic systems that do not require player interaction.</p>
-      <h2 id="categorisation-and-identification-of-sound-sources">Categorisation
+      <h2 id="categorisation-and-identification-of-sound-sources">Theme 4 - Categorisation
         and Identification of Sound Sources</h2>
       <p>Game environments are often comprised of many different features to
         provide players with rich and engaging context to their gameplay.
@@ -556,7 +628,7 @@
         reserves cognitive capacity for most gameplay situations but allows
         specific points of interest and landmarks to be recognisable and
         sonically unique without overloading cognitive capacity.</p>
-      <h2 id="player-sound-preferences">Player Sound Preferences</h2>
+      <h2 id="player-sound-preferences">Theme 5 - Player Sound Preferences</h2>
       <p>Overall, players preferred the use of discrete pitched sounds to
         measure rotation, but intermittent percussive sounds to represent
         distance. Continuous sounds were successful in conveying information,
@@ -601,7 +673,7 @@
         systems may provide accessible experiences through players choosing a
         bespoke settings setup, but may also provide avenues for new game
         mechanics revolving around customisation.</p>
-      <h2 id="tutorialisation-and-learnability">Tutorialisation and
+      <h2 id="tutorialisation-and-learnability">Theme 6 - Tutorialisation and
         Learnability</h2>
       <p>Onboarding for the tools was provided via a basic in-game tutorial
         and through instructions provided by the lead researcher. A TTS system
@@ -697,8 +769,11 @@
       <p>This study contributes towards the completion a university-funded
         PhD. Heartfelt thanks are given to the participants of this study for
         sharing their lived experiences and technical expertise.</p>
-      
-              <h1 id="References">References</h1>
+
+ <div id=homeButton><a href="https://citesandsounds.com">Back to CitesAndSounds.com</a></div>
+
+
+<h1 id="References">References</h1>
 
   <ul>
   <li>Agrimi, Emanuele, Chiara Battaglini, Davide Bottari, Giorgio Gnecco, and Barbara Leporini. 2024. "Game Accessibility for Visually Impaired People: A Review." Application of Soft Computing. <a href="https://doi.org/10.1007/s00500-024-09827-4">https://doi.org/10.1007/s00500-024-09827-4</a></li>
@@ -735,7 +810,12 @@
 
   <li>Tanaka, Miyuki. 2023. "Action RPG Game Space Created by Listening: Spatial Exploration and Cognition Without Vision." Companion Proceedings of the Annual Symposium on Computer-Human Interaction in Play. <a href="https://doi.org/10.1145/3573382.3616037">https://doi.org/10.1145/3573382.3616037</a></li>
 </ul>
+
+
     </div>
+
+
+
   </body>
 
 </html>
