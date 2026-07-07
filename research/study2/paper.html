@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="generator" content="pandoc 3.10" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="author" content="Luke Child" />
+    <meta name="author" content="Natanya Ford" />
+
+    <link rel="stylesheet" href="/research/research.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+
+    <title>Now We’re Getting Somewhere – A First Prototype for a Co-Designed, Blind-accessible Auditory Navigation Toolkit for 3D Open-World Video Game Environments</title>
+
+  </head>
+
+  <body>
+    <div id="mainContainer">
+      <header>
+        <h1>Now We’re Getting Somewhere – A First Prototype for a
+          Co-Designed, Blind-accessible Auditory Navigation Toolkit for 3D
+          Open-World Video Game Environments</h1>
+        <p>Luke Child and Dr Natanya Ford</p>
+      </header>
+      <h1 id="introduction">Introduction</h1>
+      <p>Navigation is a common feature in 3D open-world games due to the
+        spatial affordances of video game environments. Navigation tasks in
+        games can be categorised in many ways <span data-cites="debus_video_2016">(Debus 2016)</span> and often require
+        players to engage with points of interest within a game environment,
+        such as following a character, manoeuvring around a hazard, or moving
+        towards a distant landmark. However, many navigation tasks in games rely
+        on crossmodal interaction between visual and physical modalities; the
+        player sees a landmark (visual) and uses an input device to transport
+        their character towards the target (physical). For players relying on
+        auditory information alongside their input instead of visual, this task
+        becomes difficult to achieve. Gonçalves et al. <span data-cites="goncalves_my_2023">(Gonçalves et al. 2023)</span> identified
+        the strategies in which Blind players are adapting to playing visual
+        centric games, however suggest that "game design is currently failing to
+        meet blind players’ needs". A core issue is a noted lack of
+        understanding from developers in the games industry. The RNIB <span data-cites="RNIB_accessible_2022">(RNIB 2022)</span>
+        found "only 15% of developers reported having sufficient understanding
+        of the needs of gamers with sight loss". Furthermore, they evidenced
+        that the key barriers cited by developers were "a lack of game engine
+        support for accessibility features, accessibility solutions might
+        adversely affect gameplay or creativity, and complexity." Despite this,
+        sound-motivated navigation in game spaces has been successfully
+        demonstrated with Blind and Low Vision (BLV) gamers in existing
+        research. Examples such as looking around in 3D environments <span data-cites="nair_navstick_2021">(Nair et al.
+          2021)</span>, mapping 3D environments <span data-cites="nair_surveyor_2024 tanaka_action_2023">(Nair et al. 2024;
+          Tanaka 2023)</span>, spatial preferences <span data-cites="nair_uncovering_2022">(Nair et al. 2022)</span> and more
+        generally through literature reviews and player studies <span data-cites="picarra_evaluating_2023 agrimi_game_2024">(Piçarra et al.
+          2023; Agrimi et al. 2024)</span> show that Blind-accessible navigation
+        is indeed possible. Additionally, sonification strategies for guidance
+        and navigation in immersive environments have been documented <span data-cites="sanchez_enhancing_2010 parseihian_comparison_2016 gao_exploring_2022 poudratchi_batsight_2024">(Sánchez
+          et al. 2010; Parseihian et al. 2016; Gao et al. 2022; Poudratchi et al.
+          2024)</span> and show success in alleviating the pressures of visual
+        barriers for BLV gamers. This research successfully engages with Blind
+        and Low Vision gamers, however there is less engagement with game
+        developers directly, meaning there is limited exploration of the
+        dialogue between game designers, gamers and developers.</p>
+      <p>In our work, we present the first 2 design prototyping phases of a
+        co-designed toolkit for auditory navigation in open world games,
+        designed across two phases involving 3 BLV gamers and 2 game developers
+        from different disciplines. We draw together previous solutions to
+        auditory navigation and present a technical breakdown of the first
+        prototype for 3 auditory navigation tools alongside insights across 2
+        co-design phases. We acknowledge the early stage nature of this work but
+        hope to emphasise the requirement for BLV player and developer-centric
+        conversations around auditory navigation in video games to support the
+        development of accessible auditory navigation mechanics in future
+        games.</p>
+      <h1 id="initial-prototype-design">Initial Prototype Design</h1>
+      <h2 id="dialogic-discussions-with-disabled-gamers">Dialogic Discussions
+        with Disabled gamers</h2>
+      <p>The first iteration of our tools was developed from our previous
+        study in which we conducted a series of semi-structured, dialogic
+        discussions conducted with 9 Disabled gamers. These gamers have a
+        diverse range of abilities and gameplay barriers and regularly use
+        accessibility features to adapt their gameplay experiences. The focus of
+        these discussions was to identify the types of accessibility barriers
+        found in gameplay experiences and to understand how the pressures of
+        these barriers could be alleviated through sonic interaction design. We
+        followed a reflexive thematic analysis protocol and from generated 4
+        themes:</p>
+      <ol>
+        <li>
+          <p>Navigation is an crucial accessibility barrier that spatial audio
+            may provide access to however it is often unsuccessful due to spatial
+            audio being isolated from other game systems or being treated as
+            aesthetic</p>
+        </li>
+        <li>
+          <p>Deep customisation of game audio features is desirable for gamers
+            to develop setups that uniquely work for them but abstractions/presets
+            are required to minimise cognitive overloading or to provide entry-level
+            engagement with accessibility features</p>
+        </li>
+        <li>
+          <p>Fostering strong sonic identities allows gamers to learn and
+            recollect game mechanics and systems quickly through auditory
+            learning.</p>
+        </li>
+        <li>
+          <p>Game information and systems should exist multimodally to allow
+            for gamers to blend or exclude modalities based on their
+            requirements</p>
+        </li>
+      </ol>
+      <p>With relation to sound design, most discussions focussed on
+        navigation or localisation within a virtual environment. Particularly,
+        this disadvantaged players who sound-motivated, with Blind and Low
+        Vision participants noting either the lack of auditory navigation
+        functionality, or the removal of player agency in lieu of a solution
+        being available. Additionally, participants noted the requirement for
+        staggered customisation and tutorialisation when learning new tools,
+        particularly when visual information is not accessible in the learning
+        experience. From these discussions, the authors prototyped the first
+        iterations of the gameplay tools presented here before engaging in
+        co-design phases to test and develop each tools’ functionality.</p>
+      <h2 id="environment-design">Environment Design</h2>
+      <p>The <em>Unity Game Engine</em> was used for development of the test
+        environment. A 3D base terrain map was created and populated with visual
+        landmarks. The <em>Unity First Person Controller</em> asset was used for
+        first-person control using a game controller. Following design phase
+        one, an simplified flat-plane testing environment was created.
+        <em>Cubase 15</em> and <em>FMOD Studio</em> were used for audio
+        processing and implementation and <em>Atmoky TrueSpatial</em> was used
+        for binaural rendering and spatialisation. The environment is designed
+        to be experienced with headphones. <em>ReadSpeaker</em> Text-to-Speech
+        (TTS) for <em>Unity</em> was used to provide manual narration for
+        in-game events and menus. The game system uses a gamepad for input.</p>
+      <figure>
+          <img src="/research/study2/figures/EnvironmentMapAerial.png" width="75%" />
+        <figcaption>An aerial perspective of the test environment. Players are
+          tasked to use the toolkit to identify and navigate to landmarks and
+          points of interest within the environment.</figcaption>
+      </figure>
+      <h2 id="tool-1---distance-based-object-scanning-and-targeting">Tool 1 -
+        Distance-based Object Scanning and Targeting </h2>
+      <p>The first tool provides the player with 2 environment scanners. These
+        scanners allow the player to scan for distant landmarks or close points
+        of interest:</p>
+      <ul>
+        <li>
+          <p>Landmark Scanning - The landmark scanner searches in a far range
+            for <em>Game Objects</em> present in the scene that have been
+            manually-applied with a ’Landmark’ tag. This features objects such as
+            distant mountains, a lake or a village. These objects are then stored in
+            a dictionary alongside their distances in metres.</p>
+        </li>
+        <li>
+          <p>Point of Interest Scanning - The Point of Interest scanner
+            searches in a close range for <em>Game Objects</em> present in the scene
+            that have been manually-applied with a ’POI’ tag. This featured objects
+            such as a sword, shield or a potion. These objects are then stored in a
+            dictionary alongside their distances in metres.</p>
+        </li>
+      </ul>
+      <p>Text-to-Speech (TTS) informs the player on the amount of objects that
+        have been identified. For each object, a nondescript,
+        binaurally-spatialised ping plays, spatially positioned according to the
+        object’s direction and attenuated according to its distance from the
+        player. Once scanned, the user is provided with the ability to choose a
+        target to focus on using the left and right d-pad buttons. They can
+        toggle between landmarks and POIs using the up d-pad button. When doing
+        this, the object’s name and distance are relayed to the player.</p>
+      <h2 id="tool-2---sonifying-directionality-based-on-the-players-camera-perspective">Tool
+        2 - Sonifying directionality based on the player’s camera
+        perspective</h2>
+      <p>When a player has selected a target to focus on, they can activate a
+        sonification tool that assists the player in turning towards the
+        direction of their target. As the player rotates towards or away from
+        the target by looking left to right or up and down, sound plays based on
+        the following parameters. In designing our sonification strategy, we
+        build on research from <span data-cites="ahmetovic_sonification_2019 sekhavat_sonification_2022 gao_exploring_2022 ahmetovic_sonification_2023 poudratchi_batsight_2024">(Ahmetovic
+          et al. 2019, 2023; Sekhavat et al. 2022; Gao et al. 2022; Poudratchi et
+          al. 2024)</span> and outline our current sonification choices below:</p>
+      <h3 id="pitch-distribution-discrete-continuous-or-intermittent">Pitch
+        Distribution: Discrete, Continuous or Intermittent</h3>
+      <p>Players can choose between listening to a Discrete, Continuous or
+        Intermittent sound that plays based on the player’s camera rotation
+        towards a target. Each version relies on a different musical quality to
+        discern rotation:</p>
+      <table class="participant-table">
+        <thead>
+          <tr>
+            <th><strong>Pitch Type</strong></th>
+            <th><strong>Musical Parameter</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Discrete</td>
+            <td>Scaled Pitch</td>
+          </tr>
+          <tr>
+            <td>Continuous</td>
+            <td>Non-musical Pitch</td>
+          </tr>
+          <tr>
+            <td>Intermittent</td>
+            <td>Tempo</td>
+          </tr>
+        </tbody>
+          <caption>Pitch and perception types</caption>
+
+      </table>
+      <figure id="fig:DirectionDiscr">
+        <img src="/research/study2/figures/DirectionalityToolDiscrete.png"  />
+        <figcaption>As the player rotates their camera around a particular axis,
+          sounds play when the camera perspective enters a new segment. This
+          ranges from a higher octave sound (facing towards) to the same pitch an
+          octave lower (facing away)</figcaption>
+      </figure>
+      <figure id="fig:DirectionCont">
+        <img src="/research/study2/figures/DirectionalityToolContinuous.png"  />
+        <figcaption>As the player rotates their camera around a given axis, a
+          continuous sound varies in pitch based on the player’s rotation to the
+          object. This varies from higher pitch (facing towards) and an octave
+          lower (facing away)</figcaption>
+      </figure>
+      <figure id="fig:DirectionTempo">
+        <img src="/research/study2/figures/DirectionalityToolTempo.png"  />
+        <figcaption>As the player rotates their camera around a given axis, a
+          discrete sound varies in tempo based on the player’s rotation to the
+          object. This ranges from faster (facing towards) and slower (facing
+          away)</figcaption>
+      </figure>
+      <h3 id="pitch-salience-pitched-or-percussive">Pitch Salience: Pitched or
+        Percussive</h3>
+      <p>Players can choose between using sounds with discernable pitch
+        content or percussive sounds. This presented a unique challenge in
+        pitch-shifting sounds that have no discernable pitch. In this first
+        form, <em>FMOD</em>’s pitch shift effect was used, however additional
+        avenues will be explored in future iterations.</p>
+      <table class="participant-table">
+        <thead>
+          <tr>
+            <th><strong>Salience Type</strong></th>
+            <th><strong>Sound</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pitched Continuous</td>
+            <td>Sine sweep</td>
+          </tr>
+          <tr>
+            <td>Pitched Discrete</td>
+            <td>Piano Tones</td>
+          </tr>
+          <tr>
+            <td>Pitched Intermittent</td>
+            <td>Tonal Beeps</td>
+          </tr>
+          <tr>
+            <td>Percussive Continuous</td>
+            <td>Noise</td>
+          </tr>
+          <tr>
+            <td>Percussive Discrete</td>
+            <td>Short Noise Bursts</td>
+          </tr>
+          <tr>
+            <td>Percussive Intermittent</td>
+            <td>Ticking</td>
+          </tr>
+        </tbody>
+                <caption>Table of distribution/salience combinations and their
+          corresponding sounds</caption>
+
+      </table>
+      <h2 id="active-axis-left-right-up-down-or-both">Active Axis: Left-Right,
+        Up-Down, or Both</h2>
+      <p>Finally, when using these tools, players had the ability to
+        activate/deactivate different axes at any given time. This affected
+        rotations around the Y axis (looking left to right) and Z axis (looking
+        up and down) and meant players could use either, both or neither at any
+        time. The customisation also allows for different combinations, such as
+        intermittent pitched or intermittent percussive.</p>
+      <h2 id="tool-3---buffered-pathing">Tool 3 - Buffered Pathing</h2>
+      <figure>
+          <img src="/research/study2/figures/PathingTool.png" width="75%" />
+        <figcaption>This tool calculates the edge nearest to the player and
+          plays a tempo-based spatialised tone based on the player’s proximity to
+          the edge).</figcaption>
+      </figure>
+      <p>Tool 3 utilises <em>Nav Meshes</em> in <em>Unity</em> to provide
+        closest edge distance information to the player when they are travelling
+        on a pre-determined path. When the player is on a path, a point is
+        placed at the edge of the path that is currently nearest to them. A
+        beeping tone plays intermittently at this point in space and is
+        spatialised binaurally to the player. As the player nears this point in
+        space, the tempo of the beeping increases, and decreases when they move
+        away. Should they get closer to the opposing edge, the beeping moves to
+        the new point in space, alerting them to the new nearest edge. Players
+        cannot cross the boundary and are blocked by collider buffers to keep
+        them on the path until the tool is toggled again.</p>
+      <h1 id="co-design-methodology">Co-Design Methodology</h1>
+      <h2 id="participants">Participants</h2>
+      <div>
+        <table>
+          <colgroup>
+            <col />
+            <col style="width: 50%" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th></th>
+              <th><strong>Phase 1</strong></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>P</td>
+              <td>Experience</td>
+              <td>Vision</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Accessibility Consultant; Game
+                Developer</td>
+              <td>Blind</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Game Accessibility Consultant</td>
+              <td>Blind</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>UX Designer; Game Developer</td>
+              <td>Sighted</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><strong>Phase 2</strong></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>P</td>
+              <td>Experience</td>
+              <td>Vision</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Game Accessibility Consultant;
+                Accessibility Advocate</td>
+              <td>Blind</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Technical Audio Developer; Musician;
+                Modder</td>
+              <td>Sighted</td>
+            </tr>
+          </tbody>
+                    <caption>Participant information for each phase</caption>
+
+        </table>
+      </div>
+      <figure id="fig:flow">
+        <img src="/research/study2/figures/4Stages.png"  />
+        <figcaption>The tool interaction flow of: scan an area, align the
+          player, follow a path, successfully find the destination</figcaption>
+      </figure>
+      <p>Participants were sent a build of the toolkit project and invited to
+        an online call. During the call, participants playtested the build while
+        using over-ear closed headphones and a gamepad and engaged in dialogic
+        discussions with the lead researcher. Each participant was tasked with
+        learning the basic use of each provided tool and also to use each tool
+        in the custom-built 3D environment. While there is no explicit success
+        criteria at this stage, players were encouraged to act freely within the
+        space and to find points of interest and landmarks using the tools in
+        the way that worked best for them. Basic tutorialisation was provided
+        for players, both in-game and via discussions. Each playtest lasted
+        between 1 and 2 hours and was visually and sonically recorded. Each call
+        was transcribed and analysed using content analysis alongside engagement
+        with the visual gameplay footage. Each transcript was coded by lead
+        researcher before organisation into the overarching themes presented for
+        discussion here.</p>
+      <h1 id="generated-themes">Generated Themes</h1>
+      <h2 id="player-agency">Player Agency</h2>
+      <p>P1 noted that "[where] navigational assistance still struggles [is]
+        very heavily tied to the pathfinder... when it comes to <em>totally</em>
+        Blind accessibility is we’re very good at getting you to the next
+        objective, but exploration in that sense of freedom where you like, do
+        you really feel you can go anywhere and then still find your way back to
+        the main path?". In particular, they note the <em>Clairvoyance</em>
+        spell in <em>The Elder Scrolls V: Skyrim</em>. P1 states there are
+        "caveats with using a spell like <em>Clairvoyance</em> when the point is
+        to get from A to B, but do you feel like you still have that sense of
+        kind of curiosity, or is it kind of more of like like a safety net?"
+        Some gameplay pathfinding scenarios may lock a player into an ’on-rails’
+        experience, where the player is allowed to move their character, but is
+        locked to a given path, as if being a "train on-rails". Alternatively,
+        P4 emphasises agency-driven on-rails pathfinding with <em>Diablo IV</em>
+        as an example. They state "You have a [pathfinding] line but you can
+        change where it’s going... Say I’m in the middle of doing a quest and
+        then you say "right, let’s go and do this thing, I need a hand from you
+        because you’re doing way more damage than me". We teleport the map
+        marker cursors to where you are, and because the pathfinding line has
+        changed, I just follow the line again". While a completely on-rails
+        experience may limit agency in some cases, dynamically altering targets
+        and pathfinding fluidly based on the player’s choice of target during
+        gameplay may provide a suitable and accurate compromise. P1 described
+        using the pathing tool in this way using the analogy of rails at a
+        bowling alley. They state "I use the rails, so that my ball doesn’t go
+        into the gutters. When you’ve done a scan, if I then walk towards [a
+        landmark] I have the little rails. The second you go just the slightest
+        off the path, it pushes you back on".</p>
+      <p>An example from testing occurred when P1 had tasked themselves to
+        find a tunnel within the environment and go through it. While using the
+        tools to navigate to the tunnel, P1 had veered off of the main path
+        towards the tunnel and across a grassy area. They had passed an audio
+        source and scanned the area to find a potion was nearby. They ignored
+        the potion and instead navigated to the tunnel to complete their current
+        objective. Upon completing the task, P1 responded "Cool, I’m going to go
+        back and see if I can find those potions now". They chose the potion as
+        a target reoriented themselves to go find the potion. Due to the ability
+        to leave the intended path to the tunnel and find the potion in the
+        first place, they could then switch to a new target and repurpose the
+        tool to visit the location of the potion. P1 notes that "If I do stray
+        too far off, I know now I can get back to where I was trying to get to"
+        (the potion). P5 noted issues in object management here though, saying
+        "if you’re keeping track of every single item in the environment space,
+        that’s gonna be a lot of items to remember, but also a lot of cognitive
+        energy that the player is burning sorting through and selecting a new
+        target from a list of hundreds. That could also get intensive on the
+        game depending on how many things you’re tracking and to what level of
+        detail.".</p>
+      <p>This theme highlights that auditory navigation should support guided
+        freedom, however not strict pathing or open-ended exploration, but
+        instead the ability to select, leave and return to a point in the
+        environment.</p>
+      <h2 id="action-precision">Action Precision</h2>
+      <p>P2 successfully used the directionality tool to locate a target of
+        their choice, however the high precision needed to directly look at a
+        point of interest was a barrier. When using the continuous pitched
+        sound, P2 was unsure what constituted looking directly at the target.
+        They noted "When I was scanning nearby and [the tool] found the
+        rucksack, it said I had "one metre" to go, but then for some reason I
+        couldn’t pick it up." The finer level of precision using the continuous
+        tool was not discernable to P2 and as such making micro movements with
+        the camera felt unrewarding as they could not directly look at a target
+        with confidence. As a workaround, P2 mentions a "larger than normal
+        buffer zone of forgiveness" in confirming to the player that a location
+        has been targeted. P3, P4 and P5 found this discernment between pitches
+        more noticeable, with P4 and P5 noting their music backgrounds aiding in
+        this. P4 stated ’without that prior [musical] understanding, I might
+        have no understanding as to where my target is on that scale when it
+        moves chromatically". P5 agrees, suggesting the use of more explicit
+        musical scales, saying "yeah if this was more akin to a major scale
+        perhaps, it might make more sense to non-musical players who at least
+        know their solfège scales!". P1 says "You’d hope that people are at
+        least able to connect even if you have no music theory understanding",
+        which presents an area for further research into music theory concept
+        perception in a video games context.</p>
+      <p>This theme highlights that auditory navigation systems in this style
+        should not rely on high-precision actions, and instead should provide
+        mitigations to make high-precision actions achievable. Additionally,
+        when using precise interaction for game objects, confirmation that an
+        action has been completed successfully or unsuccessfully should be a
+        priority so that players are not confused if their understanding of the
+        state of an action is misaligned with the reality of their inputs.</p>
+      <h2 id="gameplay-fluidity-and-cognitive-load">Gameplay Fluidity and
+        Cognitive Load</h2>
+      <p>While using the scanner functions, P4 noted that "scanners always
+        break flow of play... in terms of fluidity, a sighted player can just
+        see it, go towards it, that’s it, you’re good. With scanners, you’re
+        stopping, you’re waiting, you’re forced to slow down and pause when in
+        fact all you want to do is run". In all gameplay experiences, all
+        participants would move and scan independently of each other; a player
+        would scan, move through an amount of space, and then scan again,
+        repeating this process. P2 and P3 found that the level of complexity in
+        instructions meant that they constantly had to process different
+        information sources and could not engage with the tools as fluidly as
+        each one required higher amounts of cognitive function to use,
+        especially as beginners to using the tools. In their gameplay, P1 uses
+        the tools and is focusing on multiple sources of auditory information.
+        They say "if you introduce too many noises, you might run the risk of
+        sensory overload. Like now!". P4 suggests filtering the information that
+        is captured by navigation tools to allow reduced cognitive load and
+        would streamline the usage of the tools. They mention "You could have a
+        setting where... let’s say you get easily overwhelmed or you just want
+        to focus on one type of thing. I’m just going to focus on the combat
+        things, so I filter my list of scannable things down to just combat
+        things".</p>
+      <p>This theme highlights that auditory navigation systems introduce
+        cognitive load that disrupts the gameplay flow of BLV gamers. As such,
+        designers should carefully manage both the timing and information
+        density provided to the player and additionally consider context-aware,
+        dynamic systems that do not require player interaction.</p>
+      <h2 id="categorisation-and-identification-of-sound-sources">Categorisation
+        and Identification of Sound Sources</h2>
+      <p>Game environments are often comprised of many different features to
+        provide players with rich and engaging context to their gameplay.
+        However, using auditory information alone, complexity arises very
+        quickly when asking players to remember and recall different audio for
+        each unique experience. When using the scanners in this session, a
+        nondescript beep was used to inform players that a landmark or POI had
+        been found. After using the scanners multiple times, P1 notes that in
+        their own developments, a sound designer may use "different categories
+        [such as for] items, NPCs, and then hidden objects... Each three of
+        those are their own sound category. They all have a different bespoke
+        noise. It’s good to have them be their own category so that they’re all
+        individually recognizable so that way not everything is making the same
+        noise". In their own projects, P3 stated "we wanted to have food items
+        that you can eat, resource items that you can pick up and use as tools,
+        and also other types of items, which would be something you built or
+        something else that doesn’t apply to the other two categories. It might
+        be helpful to have the most important categories now, so you don’t have
+        100 different sounds. If it’s a lot of sounds to keep track of, it’s
+        going to be hard". Alongside categorising, some players could not
+        identify the use for certain sounds.</p>
+      <p>In their playtest, P1 had navigated to and passed through a tunnel in
+        the game environment, but the reverberation profile of the tunnel was
+        not sufficient to aid them in understanding where they are. On reaching
+        the tunnel, P1 proceeded to walk past the tunnel and ask "I’m still
+        trying to look for the tunnel because I don’t think I have gone through
+        it yet" before being informed by the researcher that they had. P1 notes
+        the requirement for a "completion tone that lets you know that you’ve
+        completed something". P2 had a similar experience when engaging and
+        disengaging the directionality tool. As there is a sole reliance on
+        auditory information, the use of easily identifiable sounds is pertinent
+        to understanding the state of tools. On activating the tool, P2 notes "I
+        think I heard something when I enabled the tool, then when I disabled
+        the tool, I heard some some audio playing, but I didn’t think that was
+        for the item...". The sound for activating and deactivating the tool
+        signalled a change in state to the player, but the ambient idle sound it
+        makes when active did not convey the correct state to the player.
+        Additionally, they note that given the lack of visual information,
+        auditory signals for states need to be strong and obvious so players can
+        confidently react to an audio cue successfully.</p>
+      <p>P4 mentions the use of sweeteners in <em>The Last of Us Part II</em>,
+        noting "[when] moving towards an object, you’ll hear both the
+        interaction queue and the secondary layer that they’ve implemented for
+        it, which is basically saying, "this is a horse, this is a drawer, this
+        is a bottle... it doesn’t have to be exact, as long as you can learn
+        them!". P5 mentions similarly about the lessened need for exact audio
+        design with "from a meta perspective, it would make sense if locations
+        and objects had their own sonic identity. Like, if I’m walking along and
+        I hear there "ooh sparkly shiny item" sound, and that sounds different
+        to the "big scary landmark" sound, then you’re reducing the cognitive
+        load again of needing to remember a bajillon different sounds for each
+        item".</p>
+      <p>This theme highlights that auditory navigation systems require
+        structured categorisation of sound sources to remain usable when games
+        feature many points of interest and landmarks. Designers may categorise
+        sounds at different levels of granularity so players can engage with a
+        small number of distinct, learnable sound categories passively. This
+        reserves cognitive capacity for most gameplay situations but allows
+        specific points of interest and landmarks to be recognisable and
+        sonically unique without overloading cognitive capacity.</p>
+      <h2 id="player-sound-preferences">Player Sound Preferences</h2>
+      <p>Overall, players preferred the use of discrete pitched sounds to
+        measure rotation, but intermittent percussive sounds to represent
+        distance. Continuous sounds were successful in conveying information,
+        but were deemed inferior and less pleasant compared to
+        discrete/intermittent sounds. P1 notes "I like the clicking as long as
+        it’s faster versus slower when you’re going somewhere". They extend this
+        discussion with suggesting that for percussive sounds, the use of
+        haptics should be a given to provide an additional mode for receiving
+        information non-visually. When using continuous pitched sounds, P1
+        requested that a wider frequency spectrum be engaged with as an
+        alternative to pitch alone. This might translate to the use of specific
+        frequency boosting/cutting alongside pitch manipulation to provide 2
+        auditory phenomena as sources of information for the player.</p>
+      <p>P2 discusses the use of discrete pitches and says "I really like
+        those sounds. The discrete one was very nice. Like it changed the kind
+        of notes when I was scanning around left to right. That sounded really,
+        really, really pleasing to hear, actually". However, they disliked the
+        use of functionally designed sounds outside of the diegesis of the game
+        from an immersion perspective, stating "I think it lost the immersion
+        there with the beeps, though" P3 noted that continuous pitched sounds
+        sounded "stressful" and was "annoying and uncomfortable to [them]". They
+        expressed the desire for customisation around sonifying directionality
+        due to the sounds persistent nature. When using the tool with continuous
+        sound, the player is continuously listening to the same audio depending
+        on the direction of their camera. P3 notes "if you can choose between
+        the type of sound, then you might find something that works better for
+        you. Being able to craft this sound into something the player finds
+        pleasant to listen to themselves would provide a more comfortable and
+        enjoyable experience of audio-only navigation using a continuous sound.
+        P5 liked the sound, and suggested "actually, this kind of customisation
+        might even be fun mechanically. Like, imagine having ’sound packs’ where
+        it’s a bit of fun where you pick the sounds you prefer for a tool like
+        this, but also as a hidden accessibility feature, you’re providing the
+        chance to say ’that sound doesn’t work for me, but this one does!".
+        While particular sound types seem emergent as the most successful for
+        use in navigation, the ability to substitute or manipulate sound cues
+        in-game may provide accessibility for players who dislike the commonly
+        chose configuration here.</p>
+      <p>This theme highlights that auditory navigation systems must support
+        personalisation, as the effectiveness and enjoyment of navigation
+        sonification will vary between players. Flexibility in customising such
+        systems may provide accessible experiences through players choosing a
+        bespoke settings setup, but may also provide avenues for new game
+        mechanics revolving around customisation.</p>
+      <h2 id="tutorialisation-and-learnability">Tutorialisation and
+        Learnability</h2>
+      <p>Onboarding for the tools was provided via a basic in-game tutorial
+        and through instructions provided by the lead researcher. A TTS system
+        was used to rapidly prototype a tutorial in which each player was
+        provided with a function of the tool and the corresponding button to
+        complete the function. P1 and P2’s experience with the tutorial were
+        both successful. P2 mentioned of the tutorial that "it’s good to have
+        some kind of interactive tutorial to teach you stuff for games and I
+        don’t mind it being the way it is". P1 noted being "nervous when [they]
+        started a tutorial on [their] own." noting concern about making
+        progress. They specify "you’re always worried, like, okay, will I be
+        able to actually make sense of this and utilize it the way that the
+        designer is hoping that people will be able to use it." However, after
+        engaging with the tools and the tutorial, they state "being able to get
+        the water jug, my ruck sack, actually actively do that on my own without
+        you. was a really cool feeling. And then, of course, knowing that I made
+        it to the tunnel, I’m like, great! This is already working. This is
+        already doing something that I wish was in more games."</p>
+      <p>P1, P2 and P3 all noted a desire for a tutorial that treats the
+        player as part of the game and does not view tutorialisation as purely
+        functional. P3 found engagement with the tool very difficult due to the
+        lack of sufficient tutorialisation and not being a player who is used to
+        relying on auditory information as the primary modality. Given that the
+        sole modality is through listening to descriptions of the tutorial, the
+        use of a TTS voice to deliver the tutorial was overwhelming and
+        confusing due to the lack of human delivery and the lack of control over
+        how the audio is engaged with. They mentioned "if the tutorial is really
+        long, like if I’m reading with my eyes, I can just read the sentence
+        that I want and pause. I can even read it again. But I could at least
+        pause. If I’m listening to it, I could at least say, "wait, stop". And
+        let me process what I just said. I’d like to rewind if I need to without
+        having to go through the whole tutorial again". This was reinforced
+        through their continued engagement with learning to use the tool, which
+        was overshadowed by a lack of auditory feedback that a task was
+        completed as intended. In the tutorial, when a task is completed, the
+        player is alerted with a brief major triad tone.</p>
+      <p>However, these tones often came as a surprise for P3 as they did not
+        understand how their use of the tool contributed to the completion of
+        the task. The tutorial’s understanding of completion was not parallel to
+        the player’s understanding. By the end of the design session, P3
+        understood the functionality the toolkit provided, but felt like they
+        did not understand how to action it in the game. They suggested the
+        baseline of providing open customisation to the TTS voice so that
+        players can find a preset that works best for them. They additionally
+        opted for the removal of the TTS tutorial entirely in favour of a
+        slower, human-delivered tutorial that takes each section of the
+        directionality tool in isolation and provides multiple opportunities for
+        reward-driven use of a particular feature of the tool. P5 agreed,
+        stating "it feels unintentional like this. Especially given it is the
+        first chance to use the tools, you’d want to make that a memorable
+        experience, not just a learning one".</p>
+      <p>This theme highlights that auditory navigation systems require
+        tutorialisation to support learnability and should provide interactive,
+        controllable, and segmented tutorial experiences. However, as tutorials
+        are commonly crossmodal in their delivery, further research into
+        effective auditory tutorialisation should be conducted to provide BLV
+        gamers with adequate tutorialisation of gameplay mechanics.</p>
+      <h1 id="summary">Summary</h1>
+      <p>We present the early findings from the first prototypes of a
+        co-designed set of tools for accessible auditory navigation in 3D
+        open-world game environments. We contribute: 1) a technical breakdown of
+        our toolkit in its current iteration, 2) qualitative insights from seven
+        themes rooted in exploratory discussions with sighted developers and
+        Blind and Low Vision gamers, and 3) a reference point for the design of
+        novel, accessible navigation systems in 3D game environments. We hope
+        our brief exploration of an accessible navigation toolkit in context
+        provides a starting point in bridging the accessibility knowledge gap
+        experienced by game developers. We invite developers and researchers to
+        actively engage in deeper conversations about navigation accessibility
+        in video games to inspire new opportunities for accessible navigation
+        for Blind and Low Vision gamers in future video game releases. <span data-cites="informatech_state_2022">(Informatech
+          2022)</span></p>
+      <h2 id="limitations">Limitations</h2>
+      <p>We acknowledge that only five participants were involved in this
+        study. While this afforded in-depth dialogic discussions with each
+        participant, the findings may not generalise across the broader BLV
+        player community and emphasise the need for player-customisable systems.
+        As such, it is crucial to continue to engage with gamers and developers
+        throughout the long-term development of this toolkit. Additionally, our
+        study uses an exploratory, qualitative methodology to understand the
+        early insights. However, this currently prioritises depth over
+        generalisability. A stronger mixed-method framework is needed in future
+        work and would allow for richer qualitative insights alongside
+        quantitative measures of player interaction and performance. Finally,
+        our prototype system exists in a bespoke environment. While this allowed
+        for focused investigation of specific interaction techniques, our
+        discussions with developers are focused on the toolkit and do not
+        discuss the complexity of implementing such tools into a fully realised
+        commercial game environment. Future research should measure how
+        accessible auditory navigation systems impact players and performance of
+        a complete game environment.</p>
+      <h1 id="acknowledgements">Acknowledgements</h1>
+      <p>This study contributes towards the completion a university-funded
+        PhD. Heartfelt thanks are given to the participants of this study for
+        sharing their lived experiences and technical expertise.</p>
+      
+              <h1 id="References">References</h1>
+
+  <ul>
+  <li>Agrimi, Emanuele, Chiara Battaglini, Davide Bottari, Giorgio Gnecco, and Barbara Leporini. 2024. "Game Accessibility for Visually Impaired People: A Review." Application of Soft Computing. <a href="https://doi.org/10.1007/s00500-024-09827-4">https://doi.org/10.1007/s00500-024-09827-4</a></li>
+
+  <li>Ahmetovic, Dragan, Federico Avanzini, Adriano Baratè, et al. 2019. "Sonification of Rotation Instructions to Support Navigation of People with Visual Impairment." IEEE Pervasive Computing and Communications (PerCom). <a href="https://doi.org/10.1109/PERCOM.2019.8767407">https://doi.org/10.1109/PERCOM.2019.8767407</a></li>
+
+  <li>Ahmetovic, Dragan, Federico Avanzini, Adriano Baratè, et al. 2023. "Sonification of Navigation Instructions for People with Visual Impairment." International Journal of Human-Computer Studies. <a href="https://doi.org/10.1016/j.ijhcs.2023.103057">https://doi.org/10.1016/j.ijhcs.2023.103057</a></li>
+
+  <li>Debus, Michael S. 2016. "Video Game Navigation: A Classification System for Navigational Acts." Replay. The Polish Journal of Game Studies 3. <a href="https://doi.org/10.18778/2391-8551.03.02">https://doi.org/10.18778/2391-8551.03.02</a></li>
+
+  <li>Gao, Zihan, Huiqiang Wang, Guangsheng Feng, and Hongwu Lv. 2022. "Exploring Sonification Mapping Strategies for Spatial Auditory Guidance in Immersive Virtual Environments." ACM Transactions on Applied Perception. <a href="https://doi.org/10.1145/3528171">https://doi.org/10.1145/3528171</a></li>
+
+  <li>Gonçalves, David, Manuel Piçarra, Pedro Pais, João Guerreiro, and André Rodrigues. 2023. "My Zelda Cane: Strategies Used by Blind Players to Play Visual-Centric Digital Games." Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems. <a href="https://doi.org/10.1145/3544548.3580702">https://doi.org/10.1145/3544548.3580702</a></li>
+
+  <li>Informatech. 2022. State of the Game Industry 2022. Game Developer Conference. <a href="https://images.reg.techweb.com/Web/UBMTechweb/%7B0e130537-da8b-43da-971d-ccd0104cdb02%7D_GDC22_Report_SOTI.pdf">https://images.reg.techweb.com/Web/UBMTechweb/%7B0e130537-da8b-43da-971d-ccd0104cdb02%7D_GDC22_Report_SOTI.pdf</a></li>
+
+  <li>Nair, Vishnu, Jay L. Karp, Samuel Silverman, et al. 2021. "NavStick: Making Video Games Blind-Accessible via the Ability to Look Around." The 34th Annual ACM Symposium on User Interface Software and Technology. <a href="https://doi.org/10.1145/3472749.3474768">https://doi.org/10.1145/3472749.3474768</a></li>
+
+  <li>Nair, Vishnu, Shao-en Ma, Ricardo E. Gonzalez Penuela, et al. 2022. "Uncovering Visually Impaired Gamers Preferences for Spatial Awareness Tools Within Video Games." Proceedings of the 24th International ACM SIGACCESS Conference on Computers and Accessibility. <a href="https://doi.org/10.1145/3517428.3544802">https://doi.org/10.1145/3517428.3544802</a></li>
+
+  <li>Nair, Vishnu, Hanxiu "Hazel" Zhu, Peize Song, Jizhong Wang, and Brian A. Smith. 2024. "Surveyor: Facilitating Discovery Within Video Games for Blind and Low Vision Players." Proceedings of the CHI Conference on Human Factors in Computing Systems. <a href="https://doi.org/10.1145/3613904.3642615">https://doi.org/10.1145/3613904.3642615</a></li>
+
+  <li>Parseihian, Gaëtan, Charles Gondre, Mitsuko Aramaki, Sølvi Ystad, and Richard Kronland-Martinet. 2016. "Comparison and Evaluation of Sonification Strategies for Guidance Tasks." IEEE Transactions on Multimedia. <a href="https://doi.org/10.1109/TMM.2016.2531978">https://doi.org/10.1109/TMM.2016.2531978</a></li>
+
+  <li>Piçarra, Manuel, André Rodrigues, and João Guerreiro. 2023. "Evaluating Accessible Navigation for Blind People in Virtual Environments." Extended Abstracts of the 2023 CHI Conference on Human Factors in Computing Systems. <a href="https://doi.org/10.1145/3544549.3585813">https://doi.org/10.1145/3544549.3585813</a></li>
+
+  <li>Poudratchi, Samira, Yoones A. Sekhavat, Mohammad Reza Azadehfar, and Samad Roohi. 2024. "BatSight: A Navigation Game to Map Environmental Information into Audio Cues." International Journal of Serious Games. <a href="https://doi.org/10.17083/ijsg.v11i1.718">https://doi.org/10.17083/ijsg.v11i1.718</a></li>
+
+  <li>RNIB. 2022. Accessible Gaming Research Report. Goldsmiths; University of Edinburgh. <a href="https://media.rnib.org.uk/documents/RNIB_Accessible_Gaming_Report_2022.pdf">https://media.rnib.org.uk/documents/RNIB_Accessible_Gaming_Report_2022.pdf</a></li>
+
+  <li>Sánchez, Jaime, Mauricio Sáenz, Alvaro Pascual-Leone, and Lotfi Merabet. 2010. "Enhancing Navigation Skills Through Audio Gaming." CHI '10 Extended Abstracts on Human Factors in Computing Systems. <a href="https://doi.org/10.1145/1753846.1754091">https://doi.org/10.1145/1753846.1754091</a></li>
+
+  <li>Sekhavat, Yoones A., Mohammad Reza Azadehfar, Hossein Zarei, and Samad Roohi. 2022. "Sonification and Interaction Design in Computer Games for Visually Impaired Individuals." Multimedia Tools and Applications. <a href="https://doi.org/10.1007/s11042-022-11984-3">https://doi.org/10.1007/s11042-022-11984-3</a></li>
+
+  <li>Tanaka, Miyuki. 2023. "Action RPG Game Space Created by Listening: Spatial Exploration and Cognition Without Vision." Companion Proceedings of the Annual Symposium on Computer-Human Interaction in Play. <a href="https://doi.org/10.1145/3573382.3616037">https://doi.org/10.1145/3573382.3616037</a></li>
+</ul>
+    </div>
+  </body>
+
+</html>

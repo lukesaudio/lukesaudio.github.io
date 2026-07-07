@@ -12,12 +12,15 @@ body
     align-items: center;
     justify-content: center;
     align-content: center;
+    justify-self: center;
+    justify-items: center;
 
-    background-image: url(images/flowers\ wide.png);
+    background-image: url(/images/flowers\ wide.png);
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-position: bottom;
     background-size: cover;
+    background-color: #f1f1f1;
 
 
 
@@ -25,14 +28,14 @@ body
 
 
 
-h1, h2, #title
+h1, h2, h3, #title
 {
   font-family: "Poetsen One", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
 
-p
+p, figcaption, table
 {
     font-family: "Atkinson Hyperlegible Next", sans-serif;
     font-optical-sizing: auto;
@@ -41,12 +44,52 @@ p
     font-size: 24px;
 }
 
+table, th, td 
+{
+  border: 1px solid black;
+  margin: auto;
+}
+
+td, th
+{
+  padding: 8px;
+}
+
+caption {
+    caption-side: bottom;
+    padding: 8px;
+    margin: 8px;
+    border: 1px solid black;
+}
+
+ul
+{
+  font-family: "Atkinson Hyperlegible Next", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18px;
+  
+}
+
+li
+{
+  padding: 16px;
+  border-bottom: 1px solid black;
+}
+
+
 #mainContainer
 {
     width: 80vw;
     height: auto;
-    padding: 64px;
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    z-index: 0;
+    display: block;    
+    background-color: #f4f4f4;
+    padding: 64px;
+    margin: 100px;
+    margin-top: 0;
     
 }
 
@@ -58,18 +101,45 @@ p
 {
   font-size: 48px;
 }
+
+figure
+{
+  display: flex;
+  width: 100%;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
+
+figcaption
+{
+  font-size: 24px;
+  width: 50%;
+  border: solid black;
+  padding: 16px;
+  margin: 16px;
+}
+
+img
+{
+  border: solid black;
+  width: 50%;
+}
     
 footer
 {
     text-align: center;
 }
 
+
+
 @media screen and (max-width: 1200px) {
   
   
   body
   {
-    background-image: url(images/flowers\ close.png);
+    background-image: url(/images/flowers\ close.png);
     background-color: #f1f1f1;
     background-size: contain;
     background-position: bottom;
