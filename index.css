@@ -145,9 +145,16 @@ li
     height: auto;
     padding: 0;
     width: 100%;
-    text-align: left;
 
 
+  }
+
+  .firstContainer
+  {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-evenly;
+    height: 100vh;
   }
 
   #firstContainerText
@@ -158,7 +165,8 @@ li
   #firstContainerImg
   {
     width: 100%;
-    max-width: 100%;
+    max-width: 70%;
+    border-bottom: solid black 3px;
   }
 
 
