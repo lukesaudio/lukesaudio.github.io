@@ -250,7 +250,8 @@ footer
 
 
 
-@media screen and (max-width: 1200px) {
+@media screen and (max-width: 1200px) 
+{
   
   
   body
@@ -286,7 +287,7 @@ footer
   {
     font-size: 2vh;
   }
-  }
+  
 
   #tableOfContents
   {
@@ -303,45 +304,46 @@ footer
   }
 
   li
-{
-  font-size: 1.6vh;
-}
+  {
+    font-size: 1.6vh;
+  }
 
-img
-{
-  width: 100%;
-}
+  img
+  {
+    width: 100%;
+  }
 
-figure
-{
-  margin: 0;
-}
-figcaption
-{
-  width: 100%;
-  font-size: 1.6vh;
-  padding: 8px;
-  margin: 8px;
-}
-#graphics1
-{
-  display: flex;
-  flex-flow: column nowrap;
-  justify-content: center;
-  align-content: center;
-  align-items: center;
-  padding: 16px;
-}
+  figure
+  {
+    margin: 0;
+  }
+  figcaption
+  {
+    width: 100%;
+    font-size: 1.6vh;
+    padding: 8px;
+    margin: 8px;
+  }
+  #graphics1
+  {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    padding: 16px;
+  }
 
-.participant-table
-{
-  width: 100%;
-}
+  .participant-table
+  {
+    width: 100%;
+  }
 
-#homeButton
-{
-  font-size: 1.6vh;
-  width: 50%;
+  #homeButton
+  {
+    font-size: 1.6vh;
+    width: 50%;
+  }
 }
 
 
