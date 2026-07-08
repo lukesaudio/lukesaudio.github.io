@@ -76,6 +76,7 @@
 
       <li><a href="#acknowledgements">Acknowledgements</a></li>
       <li><a href="#references">References</a></li>
+      <li><a href="#poster">Poster</a></li>
     </ol>
     </div>
 
@@ -811,6 +812,250 @@
   <li>Tanaka, Miyuki. 2023. "Action RPG Game Space Created by Listening: Spatial Exploration and Cognition Without Vision." Companion Proceedings of the Annual Symposium on Computer-Human Interaction in Play. <a href="https://doi.org/10.1145/3573382.3616037">https://doi.org/10.1145/3573382.3616037</a></li>
 </ul>
 
+<h1 id="poster">Poster</h1>
+
+<header>
+    <h1>
+        Now We're Getting Somewhere – A First Prototype for a Co-Designed,
+        Blind-accessible Auditory Navigation Toolkit for 3D Open-World Video Game Environments
+    </h1>
+
+    <p class="authors">
+        Luke Child &amp; Dr Natanya Ford<br>
+        UWE Bristol
+    </p>
+</header>
+
+<section>
+    <h2>Introduction</h2>
+
+    <p>
+        Navigation and wayfinding are commonplace tasks in open world video games.
+        Players may notice a fearsome dragon circling a mountain in the distance,
+        identify the safest path to reach it while diverting to a village for
+        supplies on the way. Many navigation tasks can exist in video games [1]
+        such as visual waypoints, player maps or by seeing objects present in an
+        environment. These gameplay experiences are seldom accessible for Blind
+        and Low Vision gamers.
+    </p>
+
+    <p>
+        In many games, accessible solutions for auditory navigation are either not
+        considered or have varying degrees of success through improvisation by
+        Blind gamers ([2, 3, 4] for example). There is a noted lack of
+        understanding, motivation and resource provided to game developers [5] to
+        achieve accessible experiences in video games.
+    </p>
+
+    <p>
+        Here, we present the early co-design of a toolkit that triangulates the
+        experiences of Blind and Low Vision gamers, the technical understanding of
+        game developers, and navigation and sonification research. In doing so, we
+        hope to encourage conversation around making open world navigation
+        experiences in video games Blind-accessible through humility,
+        collaboration and fun.
+    </p>
+</section>
+
+<section>
+    <h2>Methodology</h2>
+
+    <p>
+        Firstly, dialogic discussions were held with 9 Disabled gamers to identify
+        gameplay accessibility barriers through the lens of sonic interaction.
+        From this, Luke then developed the baseline toolkit environment and first
+        iteration of tools within a 3D, first-person game environment.
+    </p>
+
+    <p>
+        This development was led by themes generated from the discussions. Once
+        the tool concepts and environment were developed, co-design sessions were
+        organised individually with 5 participants: 3 Blind and Low Vision gamers
+        who work in accessibility and 2 game developers.
+    </p>
+
+    <p>
+        Each participant was introduced to 3 tools and brief tutorial alongside
+        guidance from Luke. Each player was tasked with discovering points of
+        interest in the environment and navigating towards them whilst discussing
+        their experiences using the tools in-situ.
+    </p>
+</section>
+
+<section>
+    <h2>Tools and Tasks</h2>
+
+    <div class="tool-grid">
+
+        <div class="card">
+            <h3>Tool 1: Environment Scanners</h3>
+            <p><strong>Task:</strong> Identify Point of Interest</p>
+        </div>
+
+        <div class="card">
+            <h3>Tool 2: Camera Rotation Sonification</h3>
+            <p><strong>Task:</strong> Align Player to Direction</p>
+        </div>
+
+        <div class="card">
+            <h3>Tool 3: Proximity-based Pathing</h3>
+            <p><strong>Task:</strong> Navigate to Target</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Sonification Parameters</h2>
+
+    <ul>
+        <li>Pitch – Lower/Higher</li>
+        <li>Pitch Salience – Pitched/Percussive</li>
+        <li>Pitch Distribution – Continuous/Discrete/Intermittent</li>
+        <li>Distance – Nearer/Farther</li>
+        <li>Volume – Quieter/Louder</li>
+        <li>Tempo – Slower/Faster</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Tool Descriptions</h2>
+
+    <div class="tool-grid">
+
+        <div class="card">
+            <h3>Tool 1</h3>
+            <p>
+                Close/Far Scanner. Targets are spatially relayed to the player
+                through sound pings.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Tool 2</h3>
+            <p>
+                Sonification of player's rotation towards/away from chosen target
+                (left/right and up/down).
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Tool 3</h3>
+            <p>
+                When the player is close to a boundary/object,
+                distance-dependent beeping occurs.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Co-Design Findings</h2>
+
+    <div class="findings-grid">
+
+        <div class="card">
+            <h3>Agency</h3>
+            <p>
+                Tools should facilitate a player's desire to be curious and
+                navigate freely based on their motivation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Precision</h3>
+            <p>
+                Tools should be adaptive in terms of the precision needed for
+                different navigation tasks.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Fluidity</h3>
+            <p>
+                Tools should integrate with gameplay loops and mechanics to
+                preserve fluidity in player actions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Categorisation</h3>
+            <p>
+                Tools may use general sound categories to limit requiring players
+                learning large, bespoke suites of sounds.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Customisation</h3>
+            <p>
+                Tools should be customisable to cater for a diverse range of
+                preferences and requirements by players.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Tutorialisation</h3>
+            <p>
+                Tools should consider replayable, gradual tutorials to reduce
+                audio cognitive load on players.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>So Where To Next?</h2>
+
+    <ul>
+        <li>
+            Next phase of co-design after implementation of design feedback from
+            sessions.
+        </li>
+        <li>
+            Development of a success criteria through measured evaluation of tools
+            in-situ with gameplay navigation tasks.
+        </li>
+    </ul>
+</section>
+
+<section>
+    <h2>References</h2>
+
+    <ol class="references">
+        <li>
+            Debus, M. S. "Video Game Navigation: A Classification System for
+            Navigational Acts." <em>Replay: The Polish Journal of Game Studies</em>,
+            2016.
+        </li>
+
+        <li>
+            RNIB. <em>Accessible Gaming Research Report</em>, 2022.
+        </li>
+
+        <li>
+            Goncalves, D., Pincus, M., Pais, P., Guerreiro, T., and Rodrigues, A.
+            "My Zelda Cane: Strategies Used by Blind Players to Play Visual-centric
+            Digital Games." CHI Conference on Human Factors in Computing Systems,
+            2023.
+        </li>
+
+        <li>
+            Andrade, R., Rogerson, M. J., Waycott, J., Baker, S., and Vetere, F.
+            "Playing Blind: Revealing the World in Games with Visual Impairment."
+            CHI Conference on Human Factors in Computing Systems, 2019.
+        </li>
+
+        <li>
+            Information+, "State of the Game Industry 2022."
+        </li>
+    </ol>
+</section>
+
+<img src="/research/study2/poster.png" alt="Poster for the study. A text breakdown of this poster is available on this webpage." style="width:100%;">
+ <div id=homeButton><a href="https://citesandsounds.com">Back to CitesAndSounds.com</a></div>
 
     </div>
 
