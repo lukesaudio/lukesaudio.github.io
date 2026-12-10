@@ -1,0 +1,381 @@
+/* BLEEPS: Visualise workspace layout. Load AFTER style.css. */
+#workspace-visualise #visual-panel { max-width: 1400px; margin: 0 auto; }
+#workspace-visualise #visual-lab > h3,
+#workspace-visualise #visual-lab > p { display: none; }
+.visual-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+  align-items: start;
+  gap: 22px;
+}
+.visual-art-panel, .visual-settings-panel {
+  min-width: 0;
+  background: #1b1b1b;
+  border: 1px solid #454545;
+  border-radius: 10px;
+  padding: 15px;
+}
+.visual-art-panel h3, .visual-settings-panel h3 { color: #00d4ff; margin: 0 0 12px; }
+.visual-art-panel .visual-toggle-control { margin: 0 0 12px; }
+.visual-art-panel #visual-canvas {
+  width: min(100%, 600px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  background: #10131a;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.visual-art-panel #visual-canvas[hidden] { display: none !important; }
+.visual-art-panel #visual-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.visual-settings-panel { max-height: min(78vh, 780px); overflow-y: auto; overscroll-behavior: contain; }
+.visual-settings-panel .patcher-details,
+.visual-settings-panel .visual-patcher { margin: 0; }
+.visual-settings-panel .patcher-details { border: 0; overflow: visible; }
+.visual-settings-panel .patcher-details > summary { display: none; }
+.visual-settings-panel .visual-patcher { border: 0; background: transparent; padding: 0; }
+.visual-settings-panel .visual-controls { margin: 0 0 16px; }
+.visual-settings-panel .patcher-body { height: 300px !important; }
+@media (max-width: 950px) {
+  .visual-workspace-grid { grid-template-columns: 1fr; }
+  .visual-settings-panel { max-height: 550px; }
+}
+
+/* Expanded BLEEPS patcher: readable inputs and outputs with their own scroll area. */
+.visual-settings-panel .visual-patcher { display:flex; flex-direction:column; gap:12px; }
+.visual-settings-panel .visual-drawing-settings { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.visual-settings-panel .visual-setting { display:flex; flex-direction:column; gap:6px; font-size:12px; color:#e9e9e9; }
+.visual-settings-panel .visual-setting select { background:#303030; color:white; border:1px solid #666; border-radius:6px; padding:8px; max-width:100%; }
+.visual-settings-panel .visual-setting-help { color:#bac4cc; font-size:11px; line-height:1.4; }
+.visual-settings-panel .patcher-body { height:540px !important; min-height:540px !important; gap:42px; }
+.visual-settings-panel .patcher-column { justify-content:space-around; gap:7px; }
+.visual-settings-panel .patch-socket { min-height:38px; padding:6px; font-size:12px; }
+.visual-settings-panel .visual-reset-actions { display:flex; flex-wrap:wrap; gap:10px; border-top:1px solid #444; padding-top:12px; }
+.visual-settings-panel .visual-reset-actions button { background:#303030; border:1px solid #666; border-radius:6px; color:white; padding:9px 12px; cursor:pointer; }
+.visual-settings-panel .visual-reset-actions button:last-child { border-color:#b78555; }
+.visual-settings-panel .visual-reset-actions button:hover { border-color:#00d4ff; }
+@media(max-width:600px){ .visual-settings-panel .visual-drawing-settings { grid-template-columns:1fr; } .visual-settings-panel .patcher-body { gap:18px; } }
+.visual-settings-panel .patcher-modifiers { border:1px solid #555; border-radius:7px; }
+.visual-settings-panel .patcher-modifiers summary { cursor:pointer; padding:10px; color:#00d4ff; font-weight:bold; }
+.visual-settings-panel .patcher-modifier-list { display:grid; gap:8px; padding:8px; }
+.visual-settings-panel .patcher-modifier-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:6px; font-size:12px; }
+.visual-settings-panel .patcher-modifier-row span { overflow-wrap:anywhere; }
+.visual-settings-panel .patcher-modifier-row select { min-width:0; max-width:100px; background:#303030; color:white; border:1px solid #666; border-radius:5px; padding:5px; }
+/* Per-cable settings popover, with a keyboard-accessible connection picker. */
+.visual-settings-panel .patcher-wires { pointer-events: none; }
+.visual-settings-panel .wire-connection-list {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+  padding:8px 0; font-size:12px;
+}
+.visual-settings-panel .wire-connection-list[hidden],
+.visual-settings-panel .wire-settings[hidden] { display:none !important; }
+.visual-settings-panel .wire-connection-list select,
+.visual-settings-panel .wire-settings select {
+  min-width:0; background:#303030; color:white; border:1px solid #666;
+  border-radius:6px; padding:7px;
+}
+.visual-settings-panel .wire-connection-list button,
+.visual-settings-panel .wire-settings button {
+  border:1px solid #777; background:#303030; color:white;
+  border-radius:6px; padding:8px 10px; cursor:pointer;
+}
+.visual-settings-panel .wire-settings {
+  display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  padding:14px; border:1px solid #00d4ff; border-radius:9px;
+  background:#242e32; box-shadow:0 8px 24px #0005;
+}
+.visual-settings-panel .wire-settings strong { grid-column:1; color:#00d4ff; overflow-wrap:anywhere; }
+.visual-settings-panel .wire-settings > button:nth-child(2) { grid-column:2; justify-self:end; }
+.visual-settings-panel .wire-settings label { display:flex; flex-direction:column; gap:5px; font-size:12px; }
+.visual-settings-panel .wire-settings > button:last-child { grid-column:1 / -1; border-color:#bb8458; }
+/* BLEEPS: per-input settings cogs and floating cable editor */
+.visual-settings-panel .patch-input-row { display:flex; align-items:center; gap:5px; min-width:0; }
+.visual-settings-panel .patch-input-row .patch-socket { flex:1; min-width:0; }
+.visual-settings-panel .patch-input-cog { flex:0 0 30px; height:34px; padding:0; border:1px solid #777; border-radius:6px; background:#303030; color:#00d4ff; cursor:pointer; }
+.visual-settings-panel .patch-input-cog:disabled { opacity:.3; cursor:default; }
+.visual-settings-panel .patcher-body { overflow:visible; }
+.visual-settings-panel .patcher-body .wire-settings { position:absolute; z-index:10; width:min(290px,90%); max-height:310px; overflow-y:auto; }
+.visual-settings-panel .patcher-body .wire-settings[hidden] { display:none !important; }
+.visual-settings-panel .wire-settings > select { grid-column:1 / -1; width:100%; background:#303030; color:white; border:1px solid #666; border-radius:6px; padding:7px; }
+.visual-settings-panel .wire-settings > select[hidden] { display:none !important; }
+
+/* Floating connection editor: outside scrollable patcher and viewport-clamped. */
+body > .wire-settings {
+  position: fixed !important;
+  z-index: 10000 !important;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: min(300px, calc(100vw - 24px));
+  max-height: min(340px, calc(100vh - 24px));
+  overflow-y: auto;
+  padding: 14px;
+  background: #242e32;
+  border: 1px solid #00d4ff;
+  border-radius: 10px;
+  box-shadow: 0 14px 45px #000a;
+  color: white;
+}
+body > .wire-settings[hidden] { display: none !important; }
+body > .wire-settings strong { grid-column: 1; color: #00d4ff; overflow-wrap: anywhere; }
+body > .wire-settings > button:nth-child(2) { grid-column: 2; justify-self: end; }
+body > .wire-settings label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+body > .wire-settings select { min-width: 0; width: 100%; background: #303030; color: white; border: 1px solid #666; border-radius: 5px; padding: 7px; }
+body > .wire-settings > select { grid-column: 1 / -1; }
+body > .wire-settings > select[hidden] { display: none !important; }
+body > .wire-settings button { background: #303030; color: white; border: 1px solid #777; border-radius: 6px; padding: 8px; cursor: pointer; }
+body > .wire-settings > button:last-child { grid-column: 1 / -1; border-color: #bb8458; }
+
+/* Dim the rest of BLEEPS while connection settings are open. */
+body > .wire-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.52);
+}
+body > .wire-settings-backdrop[hidden] { display: none !important; }
+body > .wire-settings { z-index: 10000 !important; }
+.patch-input-cog svg { display: block; pointer-events: none; }
+
+/* Final input alignment: cog occupies a reserved gutter LEFT of each socket. */
+.visual-settings-panel .patch-input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding-left: 34px;
+  gap: 0;
+  box-sizing: border-box;
+}
+.visual-settings-panel .patch-input-row .patch-socket {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.visual-settings-panel .patch-input-cog {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  box-sizing: border-box;
+}
+.visual-settings-panel .patch-input-cog svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+/* BLEEPS patch-jack refinement: cog straddles the left border of its input. */
+.visual-settings-panel .patch-input-row {
+  padding-left: 0;
+  position: relative;
+  overflow: visible;
+}
+.visual-settings-panel .patch-input-row .patch-socket {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 34px;
+}
+.visual-settings-panel .patch-input-cog {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  margin: 0;
+  z-index: 4;
+}
+.visual-settings-panel .patch-input-cog svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  margin: 0;
+}
+/* Make room for the overhanging cogs without changing socket alignment. */
+.visual-settings-panel .patcher-body { padding-left: 22px; }
+/* Connection status and fallback picker are no longer shown. */
+.visual-settings-panel .patcher-status,
+.visual-settings-panel .wire-connection-list { display: none !important; }
+/* Empty-by-default patch bay with optional quick-start presets. */
+.visual-settings-panel .patch-preset-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #e5e5e5;
+}
+.visual-settings-panel .patch-preset-label select {
+  background: #303030;
+  color: white;
+  border: 1px solid #666;
+  border-radius: 6px;
+  padding: 9px;
+  max-width: 100%;
+}
+/* Permanent cables stay below sockets; the cable being patched floats above. */
+.visual-settings-panel .patcher-wires { z-index: 1; }
+.visual-settings-panel .patcher-column { z-index: 2; }
+.visual-settings-panel .patch-cable-preview {
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 3px rgba(0,0,0,.85));
+}
+.visual-settings-panel .patcher-wires:has(.patch-cable-preview) {
+  z-index: 5;
+}
+.visual-settings-panel .patcher-wires:has(.patch-cable-preview) .patch-cable-preview {
+  pointer-events: none;
+}
+
+/* Keep completed cables behind the sockets and only the live cable above.
+   A separate non-interactive SVG ensures output buttons remain clickable. */
+.visual-settings-panel .patcher-wires,
+.visual-settings-panel .patcher-wires:has(.patch-cable-preview) { z-index: 1 !important; }
+.visual-settings-panel .patcher-column { z-index: 2 !important; }
+.visual-settings-panel .patcher-preview-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none !important;
+  overflow: visible;
+}
+.visual-settings-panel .patcher-preview-layer * { pointer-events: none !important; }
+
+/* Blend mode belongs to the artwork panel, not the patcher. */
+.visual-art-panel .visual-blend-control {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:10px; margin:0 0 12px;
+  font-size:13px; color:#e5e5e5;
+}
+.visual-art-panel .visual-blend-control select {
+  padding:8px; border:1px solid #666; border-radius:6px;
+  background:#303030; color:white;
+}
+
+.visual-art-panel .visual-base-colour-control {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; margin:0 0 12px; font-size:13px; color:#e5e5e5;
+}
+.visual-art-panel .visual-base-colour-control input[type="color"] {
+  width:58px; height:34px; padding:2px; border:1px solid #666;
+  border-radius:6px; background:#303030; cursor:pointer;
+}
+
+/* Artwork rotation: independent of individual shape rotation mappings. */
+.visual-art-panel .visual-canvas-rotation-control {
+  display:grid;
+  grid-template-columns: 1fr minmax(100px, 1.5fr) auto;
+  gap:10px;
+  align-items:center;
+  margin:0 0 14px;
+  color:#e5e5e5;
+  font-size:13px;
+}
+.visual-art-panel .visual-canvas-rotation-control input[type="range"] {
+  width:100%;
+  accent-color:#00d4ff;
+}
+.visual-art-panel .visual-canvas-rotation-control output {
+  color:#00d4ff;
+  font-size:12px;
+  min-width:48px;
+  text-align:right;
+}
+@media(max-width:520px){
+  .visual-art-panel .visual-canvas-rotation-control { grid-template-columns:1fr auto; }
+  .visual-art-panel .visual-canvas-rotation-control input { grid-column:1 / -1; grid-row:2; }
+}
+
+/* Stamp mode fade slider, alongside the existing drawing controls. */
+.visual-settings-panel .visual-stamp-fade { grid-column: 1 / -1; }
+.visual-settings-panel .visual-stamp-fade input[type="range"] {
+  width: 100%; accent-color: #00d4ff;
+}
+.visual-settings-panel .visual-stamp-fade output {
+  color: #00d4ff; font-size: 12px;
+}
+
+/* Continuous rotation slider and an explicit zero/reset control. */
+.visual-art-panel .visual-canvas-rotation-control {
+  grid-template-columns: minmax(90px,1fr) minmax(100px,1.5fr) auto auto;
+}
+.visual-art-panel .visual-rotation-reset {
+  border:1px solid #666;
+  border-radius:6px;
+  background:#303030;
+  color:#00d4ff;
+  padding:7px 9px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.visual-art-panel .visual-rotation-reset:hover { border-color:#00d4ff; }
+@media(max-width:650px){
+  .visual-art-panel .visual-canvas-rotation-control { grid-template-columns:1fr auto; }
+  .visual-art-panel .visual-canvas-rotation-control input { grid-column:1 / -1; grid-row:2; }
+  .visual-art-panel .visual-rotation-reset { grid-column:2; grid-row:3; }
+}
+
+/* Optional 3D artwork controls, kept alongside canvas rotation. */
+.visual-art-panel .visual-3d-mode {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; margin:0 0 12px; color:#e5e5e5; font-size:13px;
+}
+.visual-art-panel .visual-3d-mode select,
+.visual-art-panel .visual-3d-controls button {
+  background:#303030; color:white; border:1px solid #666;
+  border-radius:6px; padding:8px;
+}
+.visual-art-panel .visual-3d-controls { display:grid; gap:10px; margin:0 0 14px; }
+.visual-art-panel .visual-3d-controls[hidden] { display:none !important; }
+.visual-art-panel .visual-3d-controls label {
+  display:grid; grid-template-columns:75px minmax(0,1fr) 85px;
+  gap:8px; align-items:center; font-size:12px;
+}
+.visual-art-panel .visual-3d-controls input { width:100%; accent-color:#00d4ff; }
+.visual-art-panel .visual-3d-controls output { text-align:right; color:#00d4ff; }
+.visual-art-panel .visual-3d-controls button { justify-self:start; cursor:pointer; }
+.visual-art-panel #visual-canvas canvas.bleeps-webgl-canvas { display:none; }
+
+/* Spatial drawing mode uses the same viewport, without a visible plane. */
+.visual-art-panel .visual-clear-space {
+  border: 1px solid #b78555;
+  border-radius: 6px;
+  background: #303030;
+  color: #f2f2f2;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.visual-art-panel .visual-clear-space:hover { border-color: #00d4ff; }
+
+/* Spatial object behaviour: rotate together or freeze stamped objects. */
+.visual-art-panel .visual-object-behaviour {
+  display:flex; flex-direction:column; gap:6px;
+  margin:8px 0; color:#e5e5e5; font-size:13px;
+}
+.visual-art-panel .visual-object-behaviour select {
+  width:100%; background:#303030; color:white;
+  border:1px solid #666; border-radius:6px; padding:8px;
+}
+.visual-art-panel .visual-object-behaviour small {
+  color:#b9c5cc; line-height:1.4;
+}

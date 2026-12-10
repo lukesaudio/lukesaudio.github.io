@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLEEPS | Creative Coding Sequencer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="visualWorkspace.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.9/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  
+</head>
+<body>
+  <header class="site-header">
+    <h1>BLEEPS</h1>
+    <p>Block-based Learning Environment for Experimenting with Programmable Sequences</p>
+  </header>
+  <main>
+    <section class="shared-transport" aria-label="Playback controls">
+      <div id="sequencer-controls">
+        <label for="segment-count">Number of segments:</label>
+        <select id="segment-count">
+          <option value="1">1</option><option value="2">2</option>
+          <option value="3">3</option><option value="4" selected>4</option>
+          <option value="5">5</option><option value="6">6</option>
+          <option value="7">7</option><option value="8">8</option>
+        </select>
+        <label class="metronome-control" for="metronome-toggle"><input type="checkbox" id="metronome-toggle"> Metronome</label>
+        <label for="tempo">Tempo:</label>
+        <input type="range" id="tempo" min="40" max="200" value="120" step="1">
+        <output id="tempo-value" for="tempo">120</output><span>BPM</span>
+        <button id="play-sequence" type="button">&#9654; Play</button>
+        <button id="stop-sequence" type="button">&#9632; Stop</button>
+        <span id="playback-status" role="status" aria-live="polite">Stopped</span>
+      </div>
+      <div id="transport" aria-label="Playback progress">
+        <div class="transport-header"><span>Transport</span><span id="transport-position">Bar 1 | Beat 1</span></div>
+        <div id="transport-track">
+          <div id="transport-fill"></div>
+          <div id="transport-divisions"></div>
+          <div id="transport-marker"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-tabs" role="tablist" aria-label="BLEEPS workspaces">
+      <button id="tab-compose" class="workspace-tab" type="button" role="tab" aria-selected="true" aria-controls="workspace-compose">Compose</button>
+      <button id="tab-visualise" class="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="workspace-visualise" tabindex="-1">Visualise</button>
+    </div>
+
+    <section id="workspace-compose" class="workspace-page" role="tabpanel" aria-labelledby="tab-compose">
+      <div class="compose-heading"><h2>Compose</h2><p>Drag a code block into a bar, edit it, and hear what happens.</p></div>
+      <div id="compose-layout" class="compose-layout">
+        <div class="drawer-shell">
+          <div class="library-static-heading" aria-hidden="true">
+            <span class="library-heading-icon">&#129513;</span>
+            <strong>Block Library</strong>
+          </div>
+      <aside id="library-panel" aria-labelledby="library-heading">
+        <h3 id="library-heading">Code Block Library</h3>
+        <div id="block-library">
+          <div class="code-block" draggable="true" data-block="note">
+            <h3>Single Note</h3><pre>playNote(440, barDurationInBeats);</pre>
+          </div>
+          <div class="code-block" draggable="true" data-block="melody">
+            <h3>Melody</h3><pre>playNote(440, barDurationInBeats / 4);
+playNote(550, barDurationInBeats / 4);
+playNote(660, barDurationInBeats / 2);</pre>
+          </div>
+          <div class="code-block" draggable="true" data-block="random">
+            <h3>Random Melody</h3>
+<pre>let minimumFrequency = 110;
+let maximumFrequency = 3520;
+let durationInBeats = durationOfOneBeat;
+
+for (let i = 0; i &lt; numberOfBeatsInBar; i++) {
+    playNote(
+        random(minimumFrequency, maximumFrequency),
+        durationInBeats
+    );
+}</pre>
+          </div>
+        </div>
+      </aside>
+        </div>
+        <div class="compose-main">
+      <section class="sequence-section" aria-label="Code block sequencer">
+        <h3>Sequencer</h3>
+        <div id="sequencer"></div>
+      </section>
+        </div>
+      </div>
+      <dialog id="editor-panel" class="hidden" aria-labelledby="editor-heading">
+        <h2 id="editor-heading">Edit Code Block</h2>
+        <p id="editing-block-name" hidden></p>
+        <label class="block-name-label" for="block-name">Block Name</label>
+        <input id="block-name" type="text" maxlength="80" required autocomplete="off" value="">
+        <div class="editor-layout">
+          <div class="editor-main"><textarea id="code-editor" aria-label="Code block JavaScript editor"></textarea></div>
+          <aside class="code-toolbox"><h3>Environment Variables</h3><p>Click a variable to insert it into your code.</p><div id="environment-variables"></div></aside>
+        </div>
+        <div class="editor-buttons">
+          <button id="save-code" type="button">Save Changes</button>
+          <button id="save-new-block" type="button">Save as New Block</button>
+          <button id="cancel-code" type="button">Cancel</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="workspace-visualise" class="workspace-page" role="tabpanel" aria-labelledby="tab-visualise" hidden>
+      <div class="visualise-heading"><h2>Visualise</h2><p>Patch sound information into visual properties. Your sequence keeps playing as you experiment.</p></div>
+      <section id="visual-panel" aria-label="Visual Laboratory">
+        <div class="visual-toggle-control"><label for="visual-toggle"><input type="checkbox" id="visual-toggle" checked> Show Visuals</label></div>
+        <div id="visual-lab">
+          <h3>Visual Laboratory</h3>
+          <p>Connect inputs to outputs and explore how the same code can create different images.</p>
+          <div class="visual-controls">
+            <div class="legacy-mapping"><label for="pitch-mapping">Pitch controls:</label><select id="pitch-mapping"><option value="position">Vertical Position</option><option value="size">Shape Size</option><option value="colour">Colour</option></select></div>
+            <div class="legacy-mapping"><label for="duration-mapping">Duration controls:</label><select id="duration-mapping"><option value="size">Shape Size</option><option value="brightness">Brightness</option><option value="movement">Movement Speed</option></select></div>
+          </div>
+          <div id="visual-canvas" aria-label="Visual representation of the played notes"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="sketch.js"></script>
+  <script src="starterBlocks.js"></script>
+  <script src="librarySections.js"></script>
+  <script src="audioEngine.js"></script>
+  <script src="codeToolbox.js"></script>
+  <script src="visualLab.js"></script>
+  <script src="workspace.js"></script>
+  <script src="editorModal.js"></script>
+  <script src="blankBlocks.js"></script>
+  <script src="codeSnippets.js"></script>
+  <script src="toolboxLayout.js"></script>
+  <script src="visualWorkspace.js"></script>
+  <script src="tempoBoost.js"></script>
+  <script src="quantiseNotes.js"></script>
+  
+</body>
+</html>
